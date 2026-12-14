@@ -1,0 +1,47 @@
+<html>
+<body>
+
+<h2>Simple Calculator</h2>
+
+<input type="number" id="n1" placeholder="First Number">
+<input type="number" id="n2" placeholder="Second Number">
+
+<br><br>
+
+<button onclick="calculate('+')">+</button>
+<button onclick="calculate('-')">-</button>
+<button onclick="calculate('*')">*</button>
+<button onclick="calculate('/')">/</button>
+
+<p id="result"></p>
+
+<script>
+function calculate(op) {
+
+    let a = Number(document.getElementById("n1").value);
+    let b = Number(document.getElementById("n2").value);
+    let r;
+
+    if (op == '+')
+        r = a + b;
+
+    else if (op == '-')
+        r = a - b;
+
+    else if (op == '*')
+        r = a * b;
+
+    else if (op == '/') {
+        if (b == 0) {
+            document.getElementById("result").innerHTML = "Cannot divide by zero";
+            return;
+        }
+        r = a / b;
+    }
+
+    document.getElementById("result").innerHTML = "Result = " + r;
+}
+</script>
+
+</body>
+</html>

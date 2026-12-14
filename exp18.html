@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+<html>
+<body>
+
+<h2>Image Slideshow</h2>
+
+<img id="pic" src="image1.jpg" width="300" height="200">
+
+<br><br>
+
+<button onclick="previous()">Previous</button>
+<button onclick="next()">Next</button>
+
+<script>
+
+let images = ["image1.jpg", "image2.jpg", "image3.jpg"];
+
+let i = 0;
+
+function next() {
+    i++;
+
+    if (i >= images.length) {
+        i = 0;
+    }
+
+    document.getElementById("pic").src = images[i];
+}
+
+function previous() {
+    i--;
+
+    if (i < 0) {
+        i = images.length - 1;
+    }
+
+    document.getElementById("pic").src = images[i];
+}
+
+</script>
+
+</body>
+</html>
